@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Librarian Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+   <div th:replace="~{fragments/_librarian_nav :: navbar}"></div>
+
+    <div class="main-content">
+        <h1>Dashboard</h1>
+
+        <!-- Users and their Issued Books -->
+        <h2>All Users & Issued Books</h2>
+        <div th:each="user : ${users}">
+            <div class="profile-card">
+                <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+                <h4>Issued Books:</h4>
+                <table th:if="${!user.issuedBooks.isEmpty()}">
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Issue Date</th>
+                            <th>Return Date</th>
+                            <th>Librarian</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="issue : ${user.issuedBooks}">
+                            <td th:text="${issue.book.title}"></td>
+                            <td th:text="${issue.book.author}"></td>
+                            <td th:text="${issue.issueDate}"></td>
+                            <td th:text="${issue.returnDate}"></td>
+                            <td th:text="${issue.librarian.name}"></td>
+                            <td th:text="${issue.status}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p th:if="${user.issuedBooks.isEmpty()}">No books currently issued.</p>
+            </div>
+        </div>
+
+        <!-- Available Books -->
+        <h2>Available Library Books</h2>
+        <div class="book-grid">
+            <div class="book-card" th:each="book : ${books}">
+                <h3 th:text="${book.title}">Book Title</h3>
+                <p><strong>Author:</strong> <span th:text="${book.author}"></span></p>
+                <p><strong>Category:</strong> <span th:text="${book.category.name}"></span></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

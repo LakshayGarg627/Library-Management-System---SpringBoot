@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/_nav :: navbar}"></div>
+
+    <div class="main-content">
+        <h2>Available Books</h2>
+        <div class="book-grid">
+            <div th:each="book : ${books}" class="book-card">
+                <h3 th:text="${book.title}">Book Title</h3>
+                <p>by <strong th:text="${book.author}">Author Name</strong></p>
+                <p>Category: <span th:text="${book.category.name}">Category</span></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

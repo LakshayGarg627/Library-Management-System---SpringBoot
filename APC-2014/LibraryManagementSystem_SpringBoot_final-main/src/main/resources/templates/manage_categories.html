@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Categories</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="fragments/_librarian_nav :: navbar"></div>
+
+
+    <div class="main-content">
+        <h1>Manage Categories</h1>
+
+        <!-- Add New Category Form -->
+        <div class="profile-card">
+            <h2>Add New Category</h2>
+            <form th:action="@{/api/categories}" method="post" th:object="${newCategory}">
+                <input type="text" th:field="*{name}" placeholder="Category Name" required />
+                <button type="submit">Add Category</button>
+            </form>
+        </div>
+
+        <!-- List of Existing Categories -->
+        <h2>Existing Categories</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="category : ${categories}">
+    <td th:text="${category.name}"></td>
+    <td>
+        <form th:action="@{/api/categories/{id}(id=${category.id})}" method="post">
+            <input type="hidden" name="_method" value="delete" />
+            <button type="submit" class="btn-danger">Delete</button>
+        </form>
+    </td>
+</tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

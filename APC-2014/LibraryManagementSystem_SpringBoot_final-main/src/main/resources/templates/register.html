@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Register</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <div class="welcome-content">
+                <h1>Join Us</h1>
+                <p>Create Your Account to Access<br>Our Amazing Library</p>
+                <button class="register-btn" onclick="window.location.href='/login'">BACK TO LOGIN</button>
+            </div>
+        </div>
+
+        <!-- Register Section -->
+        <div class="login-section">
+            <div class="login-form-container">
+                <h2>Create Your Account</h2>
+                
+                <div th:if="${error}" class="error-message" th:text="${error}"></div>
+                <div th:if="${success}" class="success-message" th:text="${success}"></div>
+
+                <form th:action="@{/api/users}" method="post" th:object="${user}">
+                    <div class="input-group">
+                        <input type="text" th:field="*{name}" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" th:field="*{email}" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" th:field="*{phone}" placeholder="Phone Number">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" th:field="*{password}" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">CREATE ACCOUNT</button>
+                </form>
+
+                <div class="register-link">
+                    <p>Already have an account? <a th:href="@{/login}">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--/* Reusable Navigation Bar Fragment */-->
+<nav class="navbar" th:fragment="navbar">
+    <div class="nav-container">
+        <a class="nav-brand" th:href="@{/user/home}">Library</a>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/user/home}">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/user/profile}">Profile</a>
+            </li>
+            <li class="nav-item">
+                <!-- This form now points to the correct logout URL -->
+                <form th:action="@{/api/users/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="nav-link logout-btn">Logout</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+</body>
+</html>
+

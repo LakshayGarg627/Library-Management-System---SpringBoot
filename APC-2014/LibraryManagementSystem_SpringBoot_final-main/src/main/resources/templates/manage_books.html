@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Books</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/_librarian_nav :: navbar}"></div>
+
+    <div class="main-content">
+        <h1>Manage Books</h1>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <div class="profile-card">
+    <h2>Add New Book</h2>
+    <form th:action="@{/api/books}" method="post" th:object="${newBook}">
+        <input type="text" th:field="*{title}" placeholder="Book Title" required />
+        <input type="text" th:field="*{author}" placeholder="Author Name" required />
+        <select th:field="*{category.id}" required>
+            <option value="">Select Category</option>
+            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+        </select>
+        <button type="submit">Add Book</button>
+    </form>
+</div>
+
+        <h2>Existing Books</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td th:text="${book.category.name}"></td>
+                    <td>
+                        <form th:action="@{/api/books/{id}(id=${book.id})}" method="post">
+                             <input type="hidden" name="_method" value="delete" />
+                            <button type="submit" class="btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

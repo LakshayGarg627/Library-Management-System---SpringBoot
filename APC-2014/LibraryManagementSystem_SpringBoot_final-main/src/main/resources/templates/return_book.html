@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Return Books</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/_librarian_nav :: navbar}"></div>
+
+    <div class="main-content">
+        <h1>Return Books</h1>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <h2>Issued Books</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>User Name</th>
+                    <th>Issue Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="issue : ${issuedBooks}">
+                    <td th:text="${issue.book.title}"></td>
+                    <td th:text="${issue.user.name}"></td>
+                    <td th:text="${issue.issueDate}"></td>
+                    <td>
+                        <form th:action="@{/api/issues/return/{id}(id=${issue.id})}" method="post">
+                            <button type="submit" class="btn-danger">Return</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

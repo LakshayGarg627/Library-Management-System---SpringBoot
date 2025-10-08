@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/_nav :: navbar}"></div>
+
+    <div class="main-content">
+        <h2>My Profile</h2>
+        <div class="profile-card">
+            <p><strong>Name:</strong> <span th:text="${user.name}">User Name</span></p>
+            <p><strong>Email:</strong> <span th:text="${user.email}">user@example.com</span></p>
+            <p><strong>Phone:</strong> <span th:text="${user.phone}">123-456-7890</span></p>
+        </div>
+
+        <h3>Issued Books</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Issue Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="issue : ${issuedBooks}">
+                    <td th:text="${issue.book.title}">Book Title</td>
+                    <td th:text="${issue.book.author}">Author</td>
+                    <td th:text="${issue.issueDate}">2025-09-26</td>
+                    <td th:text="${issue.returnDate}">2025-10-10</td>
+                    <td th:text="${issue.status}">ISSUED</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <nav class="navbar" th:fragment="navbar">
+        <div class="nav-container">
+            <a class="nav-brand" th:href="@{/librarian/home}">Librarian Panel</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/librarian/home}">Home</a>
+                </li>
+
+                <!-- FIX: This is the correct structure for the dropdown menu -->
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Services</a>
+                    <ul class="dropdown-menu">
+                        <li><a th:href="@{/librarian/manage-books}">Manage Books</a></li>
+                        <li><a th:href="@{/librarian/manage-categories}">Manage Categories</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/librarian/issue-book}">Issue Book</a>
+                </li>
+                <li class="nav-item">
+    <a class="nav-link" th:href="@{/librarian/return-book}">Return Book</a>
+</li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/librarian/profile}">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <form th:action="@{/api/librarians/logout}" method="post" style="display: inline;">
+                        <button type="submit" class="nav-link logout-btn">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</body>
+</html>
+

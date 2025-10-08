@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Issue Book</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="fragments/_librarian_nav :: navbar"></div>
+
+    <div class="main-content">
+        <h1>Issue Book to User</h1>
+
+        <div id="success" class="alert alert-success" style="display:none;"></div>
+        <div id="error" class="alert alert-danger" style="display:none;"></div>
+
+        <div class="profile-card">
+            <h2>Issue Book Form</h2>
+            <form id="issueForm">
+                <div class="form-group">
+                    <label for="userId">Select User:</label>
+                    <select id="userId" required>
+                        <option value="">Select User</option>
+                        <option th:each="user : ${users}" th:value="${user.id}" 
+                        th:text="|${user.name} (${user.email})|"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookId">Select Book:</label>
+                    <select id="bookId" required>
+                        <option value="">Select Book</option>
+                        <option th:each="book : ${books}" th:value="${book.id}" 
+                        th:text="|${book.title} by ${book.author}|"></option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Issue Book</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("issueForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const userId = document.getElementById("userId").value;
+            const bookId = document.getElementById("bookId").value;
+
+            const response = await fetch("/api/issues/issue", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    user: { id: userId },
+                    book: { id: bookId }
+                })
+            });
+
+            if (response.ok) {
+                document.getElementById("success").style.display = "block";
+                document.getElementById("success").innerText = "Book issued successfully!";
+                document.getElementById("error").style.display = "none";
+            } else {
+                document.getElementById("error").style.display = "block";
+                document.getElementById("error").innerText = "Failed to issue book.";
+                document.getElementById("success").style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

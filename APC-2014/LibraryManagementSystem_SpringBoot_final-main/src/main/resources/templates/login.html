@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <div class="welcome-content">
+                <h1>Welcome</h1>
+                <p>Join Our Unique Platform, Explore a<br>New Experience</p>
+                <button class="register-btn" id="registerButton" onclick="showRegister()">REGISTER</button>
+                <div class="librarian-welcome hidden" id="librarianWelcome">
+                    <h3>🔐 Staff Portal</h3>
+                    <p>Authorized library staff access.<br>Manage books, users, and operations.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div class="login-section">
+            <!-- Toggle Buttons -->
+            <div class="login-toggle">
+                <button class="toggle-btn active" onclick="showUserLogin()">Login as User</button>
+                <button class="toggle-btn" onclick="showLibrarianLogin()">Login as Librarian</button>
+            </div>
+
+            <!-- User Login Form -->
+            <div class="login-form-container" id="userLoginForm">
+                <h2>Sign In as User</h2>
+                
+                <div th:if="${error}" class="error-message" th:text="${error}"></div>
+                <div th:if="${success}" class="success-message" th:text="${success}"></div>
+
+                <form th:action="@{/api/users/login}" method="post">
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="login-btn">LOGIN</button>
+                </form>
+
+                <div class="register-link">
+                    <p>Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+                </div>
+            </div>
+
+            <!-- Librarian Login Form -->
+            <div class="login-form-container hidden" id="librarianLoginForm">
+                <h2>Sign In as Librarian</h2>
+                
+                <div th:if="${error}" class="error-message" th:text="${error}"></div>
+                <div th:if="${success}" class="success-message" th:text="${success}"></div>
+
+                <form th:action="@{/api/librarians/login}" method="post">
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="login-btn">LOGIN</button>
+                </form>
+
+                <div class="librarian-info">
+                    <!-- <div class="info-card">
+                        <h4>🔐 Authorized Access Only</h4>
+                        <p>Librarian accounts are created by system administrators. If you need access, please contact your IT department.</p>
+                    </div> -->
+                    <div class="help-links">
+                        <p><a href="#" onclick="showUserLogin()">← Back to User Login</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="login-form-container hidden" id="registerForm">
+                <h2>Create Account</h2>
+                
+                <form th:action="@{/api/users}" method="post">
+                    <div class="input-group">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" name="phone" placeholder="Phone Number">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">CREATE ACCOUNT</button>
+                </form>
+
+                <div class="register-link">
+                    <p>Already have an account? <a href="#" onclick="showUserLogin()">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showUserLogin() {
+            document.getElementById('userLoginForm').classList.remove('hidden');
+            document.getElementById('librarianLoginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            
+            // Show register button, hide librarian welcome
+            document.getElementById('registerButton').classList.remove('hidden');
+            document.getElementById('librarianWelcome').classList.add('hidden');
+            
+            // Update toggle buttons
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+            toggleBtns[0].classList.add('active');
+            toggleBtns[1].classList.remove('active');
+        }
+
+        function showLibrarianLogin() {
+            document.getElementById('userLoginForm').classList.add('hidden');
+            document.getElementById('librarianLoginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            
+            // Hide register button, show librarian welcome
+            document.getElementById('registerButton').classList.add('hidden');
+            document.getElementById('librarianWelcome').classList.remove('hidden');
+            
+            // Update toggle buttons
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+            toggleBtns[0].classList.remove('active');
+            toggleBtns[1].classList.add('active');
+        }
+
+        function showRegister() {
+            document.getElementById('userLoginForm').classList.add('hidden');
+            document.getElementById('librarianLoginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            
+            // Show register button, hide librarian welcome
+            document.getElementById('registerButton').classList.remove('hidden');
+            document.getElementById('librarianWelcome').classList.add('hidden');
+            
+            // Update toggle buttons
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+            toggleBtns[0].classList.remove('active');
+            toggleBtns[1].classList.remove('active');
+        }
+    </script>
+</body>
+</html>
